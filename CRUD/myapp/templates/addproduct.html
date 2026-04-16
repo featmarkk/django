@@ -1,0 +1,16 @@
+{%extends 'base.html'%}
+{%block title%}Add Product{%endblock%}
+{%block content%}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6 card">
+  <h2 class="text-success text-center">ADD PRODUCT</h2>
+  <form method="post" enctype="multipart/form-data" class="card shadow bg-light">
+    {%csrf_token%}
+    {{form.as_p}}
+    <button type="submit" class="btn btn-success w-200">ADD PRODUCT</button>
+  </form>
+    </div>
+  </div>
+</div>
+{%endblock%}

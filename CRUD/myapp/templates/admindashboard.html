@@ -1,0 +1,42 @@
+{%extends 'base.html'%}
+{%block title%}Admin Dashboard{%endblock%}
+{%block content%}
+<div class="container">
+  <h1 class="display-1">Admin Dashboard</h1>
+  <p>welcome {{user.username}}</p>
+  <a href="{%url 'addproduct'%}" class="btn btn-success">Add product</a>
+
+
+  <h2>Product list</h2>
+
+<table class="table teble-dark">
+<thead>
+  <tr>
+    <th>id</th>
+    <th>Name</th>
+    <th>description</th>
+    <th>image</th>
+    <th>Details</th>
+  </tr>
+</thead>
+<tbody>
+  <tr class="table-active">
+    {% for x in products%}
+    <td>{{x.id}}</td>
+    <td>{{x.name}}</td>
+    <td>{{x.description}}</td>
+    <td>
+      <img src="{{x.image.url}}" alt="" width="100">
+    </td>
+    <td>
+      <a href="{%url 'update' x.id%}" class="btn btn-warning">Update</a>
+      <a href="{%url 'delete' x.id%}" class="btn btn-danger">Delete</a>
+    </td>
+
+  </tr>
+  {%endfor%}
+</tbody>
+</table>
+
+</div>
+{%endblock%}
